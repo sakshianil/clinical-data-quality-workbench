@@ -1,5 +1,7 @@
 # Clinical Data Quality Evidence Workbench
 
+[![Offline verification](https://github.com/sakshianil/clinical-data-quality-workbench/workflows/Offline%20verification/badge.svg?branch=main)](https://github.com/sakshianil/clinical-data-quality-workbench/actions/workflows/ci.yml)
+
 **A deterministic review queue for synthetic clinical trial operations data.**
 
 Disconnected registry and visit records make it difficult for reviewers to see what requires reconciliation and why. This original portfolio project converts a fictional patient-free trial-operations dataset into a traceable, read-only evidence report. Every candidate includes a rule identifier, stable issue ID, source row reference, observation, review priority and human action proposal.
