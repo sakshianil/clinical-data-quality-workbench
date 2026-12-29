@@ -1,0 +1,168 @@
+{
+  "as_of": "2026-02-10",
+  "sources": {
+    "subjects.csv": "a2ae61e2c01205a3730ead7a54b5d5323d4f6b77c0bc237c2d359dd73d0b7ae7",
+    "visits.csv": "ce3324b46c7f8f27589910f7fb39b90ad88b89606c343ccf8a1cb3d5400a65b4"
+  },
+  "metrics": {
+    "registry_rows": 5,
+    "usable_subjects": 5,
+    "visit_rows": 15,
+    "eligible_closed_windows": 13,
+    "missing_closed_windows": 2,
+    "open_or_future_windows": 2,
+    "findings": 11,
+    "p1": 7,
+    "p2": 4
+  },
+  "issues": [
+    {
+      "issue_id": "DQ-48374D51C6D7",
+      "rule_id": "DATE_INVALID",
+      "priority": "P1",
+      "subject_id": "S003",
+      "visit_code": "W2",
+      "evidence": [
+        "visits.csv:9"
+      ],
+      "observation": "Missing or invalid ISO date: 2026-02-31.",
+      "review_proposal": "Verify the source date; do not infer missing dates.",
+      "status": "Proposed for human review"
+    },
+    {
+      "issue_id": "DQ-CA57843B50FE",
+      "rule_id": "DUPLICATE_VISIT",
+      "priority": "P1",
+      "subject_id": "S002",
+      "visit_code": "W2",
+      "evidence": [
+        "visits.csv:6",
+        "visits.csv:7"
+      ],
+      "observation": "2 records share the subject/visit key.",
+      "review_proposal": "Compare source records; retain both until a reviewer confirms reconciliation.",
+      "status": "Proposed for human review"
+    },
+    {
+      "issue_id": "DQ-3A8434C0BB1C",
+      "rule_id": "MISSING_VISIT",
+      "priority": "P1",
+      "subject_id": "S002",
+      "visit_code": "W4",
+      "evidence": [
+        "subjects.csv:3",
+        "plan:W4"
+      ],
+      "observation": "No corresponding record; synthetic window closed 2026-02-03.",
+      "review_proposal": "Check whether the planned visit record is absent or not yet entered.",
+      "status": "Proposed for human review"
+    },
+    {
+      "issue_id": "DQ-BE59685F4C34",
+      "rule_id": "MISSING_VISIT",
+      "priority": "P1",
+      "subject_id": "S004",
+      "visit_code": "BASE",
+      "evidence": [
+        "subjects.csv:5",
+        "plan:BASE"
+      ],
+      "observation": "No corresponding record; synthetic window closed 2026-01-07.",
+      "review_proposal": "Check whether the planned visit record is absent or not yet entered.",
+      "status": "Proposed for human review"
+    },
+    {
+      "issue_id": "DQ-50C34567849F",
+      "rule_id": "SITE_MISMATCH",
+      "priority": "P1",
+      "subject_id": "S004",
+      "visit_code": "W4",
+      "evidence": [
+        "visits.csv:12",
+        "subjects.csv:5"
+      ],
+      "observation": "Visit site SITE-B differs from registry site SITE-C.",
+      "review_proposal": "Reconcile visit and registry site values.",
+      "status": "Proposed for human review"
+    },
+    {
+      "issue_id": "DQ-E992542C4B6C",
+      "rule_id": "VISIT_ID",
+      "priority": "P1",
+      "subject_id": "??",
+      "visit_code": "BASE",
+      "evidence": [
+        "visits.csv:14"
+      ],
+      "observation": "Malformed subject ID: ??.",
+      "review_proposal": "Verify the source subject identifier.",
+      "status": "Proposed for human review"
+    },
+    {
+      "issue_id": "DQ-4E9C0D837FE4",
+      "rule_id": "VISIT_REGISTRY",
+      "priority": "P1",
+      "subject_id": "S999",
+      "visit_code": "BASE",
+      "evidence": [
+        "visits.csv:13"
+      ],
+      "observation": "Subject not present in the usable registry or registry record is ambiguous.",
+      "review_proposal": "Reconcile this visit with registry evidence.",
+      "status": "Proposed for human review"
+    },
+    {
+      "issue_id": "DQ-F21684E0796F",
+      "rule_id": "VALUE_RANGE",
+      "priority": "P2",
+      "subject_id": "S001",
+      "visit_code": "W4",
+      "evidence": [
+        "visits.csv:4"
+      ],
+      "observation": "Fictional activity score must be an integer 0–10; observed (missing).",
+      "review_proposal": "Verify transcription or missing value with the synthetic source.",
+      "status": "Proposed for human review"
+    },
+    {
+      "issue_id": "DQ-2C5F8C886BC0",
+      "rule_id": "VALUE_RANGE",
+      "priority": "P2",
+      "subject_id": "S003",
+      "visit_code": "W4",
+      "evidence": [
+        "visits.csv:10"
+      ],
+      "observation": "Fictional activity score must be an integer 0–10; observed 15.",
+      "review_proposal": "Verify transcription or missing value with the synthetic source.",
+      "status": "Proposed for human review"
+    },
+    {
+      "issue_id": "DQ-7EE0CF1D3821",
+      "rule_id": "VISIT_CODE",
+      "priority": "P2",
+      "subject_id": "S001",
+      "visit_code": "W8",
+      "evidence": [
+        "visits.csv:15"
+      ],
+      "observation": "Unexpected planned visit code: W8.",
+      "review_proposal": "Review whether this record refers to a planned or separately tracked visit.",
+      "status": "Proposed for human review"
+    },
+    {
+      "issue_id": "DQ-77BFDB4288E4",
+      "rule_id": "WINDOW",
+      "priority": "P2",
+      "subject_id": "S002",
+      "visit_code": "W2",
+      "evidence": [
+        "visits.csv:6",
+        "subjects.csv:3"
+      ],
+      "observation": "Recorded day 17; synthetic window 12 to 16.",
+      "review_proposal": "Review the visit date and synthetic schedule; no automatic deviation classification.",
+      "status": "Proposed for human review"
+    }
+  ]
+}
